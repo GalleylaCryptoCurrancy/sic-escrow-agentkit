@@ -1,0 +1,50 @@
+Offline demo: in-memory SicClient-shaped client, simulated hashes, no chain writes.
+== poster quotes 25 USDC
+{
+  "amountUsdc": "25",
+  "feeUsdc": "0.125",
+  "workerNetUsdc": "24.875",
+  "amountBaseUnits": "25000000",
+  "feeBaseUnits": "125000",
+  "workerNetBaseUnits": "24875000"
+}
+== poster posts task
+{
+  "sent": true,
+  "taskId": "1",
+  "txHash": "0xfd9593d696a3253312f8056f31e1fa5ed87d33070c300755e82a7ac145bf2b1b"
+}
+== worker lists open tasks
+[
+  {
+    "id": "1",
+    "poster": "0x1111111111111111111111111111111111111111",
+    "worker": "0x0000000000000000000000000000000000000000",
+    "amountUsdc": "25",
+    "status": "Open",
+    "deadline": "1797961146"
+  }
+]
+== worker claims
+{
+  "sent": true,
+  "taskId": "1",
+  "txHash": "0xae3effe6bb2f5b785f7e2b443467fd4ce374a5fd7ce18019a268f0c253e46f5c"
+}
+== worker submits
+{
+  "sent": true,
+  "taskId": "1",
+  "txHash": "0x841145efd801804772923de56f15ca41fb3ef6ebaa454be185b0be207a30a541"
+}
+== poster accepts
+{
+  "sent": true,
+  "taskId": "1",
+  "txHash": "0xd97b10f6385534da62c44e883b5347bc9e511f9dcb4dec370e052857bd48a7e0"
+}
+== final balances (USDC)
+poster       75
+worker       24.875
+feeRecipient 0.125
+DEMO PASSED: worker +24.875 USDC, fee +0.125 USDC, poster -25 USDC
