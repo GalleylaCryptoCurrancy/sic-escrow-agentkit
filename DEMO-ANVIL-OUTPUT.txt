@@ -1,0 +1,25 @@
+
+> sic-escrow-agentkit@0.1.0 demo:anvil
+> bash scripts/anvil-demo.sh
+
+  USDC 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  ESCROW 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  FEE_RECIPIENT 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  POSTER 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+chain=31337 rpc=http://127.0.0.1:18545
+escrow=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+usdc=0x5FbDB2315678afecb367f032d93F642f64180aa3
+poster=0x90F79bf6EB2c4f870365E785982E1f101E93b906
+worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+before: poster=10000.000000 worker=0.000000 treasury=0.000000 USDC
+sic_quote 25 -> fee 0.125, worker net 24.875
+sic_post_task -> taskId=1 tx=0xe7d03766ff4fbc628fefcbfdf6d81199aff8b43b433a456faa876fd79007301c
+negative control poster-claims-own -> refused on-chain: The contract function "claimTask" reverted.
+sic_claim_task (worker) -> tx=0x0ad55ec967d8a05c91c4f69af8d671dd04d1148d10aee4205395f5345c86a364
+sic_submit_result (worker) -> tx=0x96d4eaf42bd063b00a4433cdf6942f19cfccd3c57324715e461101b9b74b2f49
+after submit, before accept: poster=9975.000000 worker=0.000000 treasury=0.000000 USDC
+sic_accept_task (poster) -> tx=0x037a9a27995f58b3a4c3bba20c1c617dc46d8e86bab1948c742a87acf206d605
+after accept: poster=9975.000000 worker=24.875000 treasury=0.125000 USDC
+sic_read_task -> status=Accepted worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+ANVIL DEMO PASSED: worker +24.875 USDC, treasury +0.125 USDC, poster -25 USDC

@@ -12,7 +12,8 @@
     "test": "npm run build && node --test dist/test/provider.test.js",
     "demo": "npm run build && node dist/examples/demo.js",
     "live:readonly": "node scripts/live-readonly.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "demo:anvil": "bash scripts/anvil-demo.sh"
   },
   "dependencies": {
     "@coinbase/agentkit": "^0.10.4",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
+    "sic-escrow-mcp": "^0.1.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },

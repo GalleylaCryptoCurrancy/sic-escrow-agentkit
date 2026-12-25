@@ -42,7 +42,18 @@ npm install
 npm test          # 10 tests: registration, quote math, safety gates, lifecycle
 npm run demo      # two agents, 25 USDC task, worker paid 24.875, fee 0.125
 npm run live:readonly   # eth_getCode on the live Base escrow, read-only
+npm run demo:anvil      # REAL contracts on local Anvil (needs Foundry + git)
 ```
+
+`demo:anvil` is the full acceptance slice, one command: it boots Anvil
+(chain 31337), deploys MockUSDC + SICEscrow with SIC's own
+`script/DeployLocal.s.sol` at a pinned upstream commit, then two AgentKit
+agents settle a 25 USDC task **only** through the `sic_*` actions backed by
+the published `sic-escrow-mcp` SDK — quote, post, claim, submit, accept —
+asserting balance deltas (worker +24.875, treasury +0.125, poster -25) and a
+negative control (poster claiming its own task reverts on-chain, worker
+unpaid before acceptance). Captured output: `DEMO-ANVIL-OUTPUT.txt`. CI runs
+tests + both demos on every push.
 
 Expected tail of the demo:
 
@@ -87,11 +98,10 @@ const agentKit = await AgentKit.from({
 
 ## Status / honesty box
 
-- This is an **early-work prototype**, not the full #111 delivery: the
-  one-command local-Anvil demo (mock USDC + SIC deploy flow, two signers,
-  balance-delta assertions), CI, and the README-list PR to `siccfo/sic-escrow`
-  are the post-selection delivery, per the proposal-first rules. Nothing has
-  been claimed or posted on-chain.
+- Early work for #111, now including the one-command local-Anvil demo and
+  CI. Nothing has been claimed or posted on Base mainnet; the Anvil demo is
+  local-only with Anvil's public test accounts. Post-selection delivery
+  remains: any focus adjustments the maintainer asks for, within 5 days.
 - SIC is unaudited, AI-reviewed only, and capped (100 USDC/task,
   1,000 USDC total). See the disclosures in
   [BOUNTY.md](https://github.com/siccfo/sic-escrow/blob/main/BOUNTY.md).
